@@ -6,7 +6,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yui Operations Dashboard</title>
   <!-- Libraries -->
-  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -971,54 +970,6 @@
           <button type="submit" id="login-btn" class="form-submit-light">Sign In</button>
         </form>
 
-        <!-- Credentials quick-access — floats OUTSIDE the login card -->
-        <div id="creds-float" style="position:fixed;right:44px;top:38%;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:12px;">
-          <button type="button" id="creds-toggle" aria-label="Show credentials"
-            style="display:inline-flex;align-items:center;gap:10px;background:#1b1b1b;border:1px solid rgba(255,255,255,0.08);border-radius:999px;padding:12px 24px;font-size:12px;font-weight:700;letter-spacing:0.18em;color:#f5f5f5;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,0.4);">
-            <i class="ph ph-lock-simple" style="font-size:16px;color:#E3452F;"></i> ACCESS
-          </button>
-        <div id="creds-panel"
-          style="display:none;width:320px;background:#161616;border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:20px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,0.45);text-align:left;">
-          <div style="font-size:12px;font-weight:700;letter-spacing:0.2em;color:#f5f5f5;margin-bottom:16px;">DEMO CREDENTIALS</div>
-          <div style="font-size:10px;font-weight:600;letter-spacing:0.18em;color:rgba(255,255,255,0.4);margin-bottom:6px;">EMAIL ADDRESS</div>
-          <div style="display:flex;align-items:center;gap:8px;background:#0d0d0d;border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:10px 6px 10px 14px;margin-bottom:14px;">
-            <span style="flex:1;font-family:ui-monospace,Menlo,monospace;font-size:14px;color:#f5f5f5;">staff@yui.com</span>
-            <button type="button" class="cred-copy" data-copy="staff@yui.com" aria-label="Copy email"
-              style="background:#1d1d1d;border:1px solid rgba(255,255,255,0.08);border-radius:8px;cursor:pointer;color:rgba(255,255,255,0.75);padding:7px 9px;display:flex;">
-              <i class="ph ph-copy" style="font-size:15px;"></i>
-            </button>
-          </div>
-          <div style="font-size:10px;font-weight:600;letter-spacing:0.18em;color:rgba(255,255,255,0.4);margin-bottom:6px;">PASSWORD</div>
-          <div style="display:flex;align-items:center;gap:8px;background:#0d0d0d;border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:10px 6px 10px 14px;">
-            <span style="flex:1;font-family:ui-monospace,Menlo,monospace;font-size:14px;color:#f5f5f5;">123456</span>
-            <button type="button" class="cred-copy" data-copy="123456" aria-label="Copy password"
-              style="background:#1d1d1d;border:1px solid rgba(255,255,255,0.08);border-radius:8px;cursor:pointer;color:rgba(255,255,255,0.75);padding:7px 9px;display:flex;">
-              <i class="ph ph-copy" style="font-size:15px;"></i>
-            </button>
-          </div>
-        </div>
-        </div><!-- /creds-float -->
-        <script>
-          document.getElementById('creds-toggle').addEventListener('click', function () {
-            var p = document.getElementById('creds-panel');
-            p.style.display = p.style.display === 'none' ? 'block' : 'none';
-          });
-          document.querySelectorAll('.cred-copy').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-              var txt = btn.getAttribute('data-copy');
-              (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject())
-                .then(function () {
-                  btn.firstElementChild.className = 'ph ph-check';
-                  setTimeout(function () { btn.firstElementChild.className = 'ph ph-copy'; }, 1200);
-                })
-                .catch(function () {
-                  var ta = document.createElement('textarea');
-                  ta.value = txt; document.body.appendChild(ta);
-                  ta.select(); document.execCommand('copy'); ta.remove();
-                });
-            });
-          });
-        </script>
         <div class="auth-footer">
           Operations Platform
         </div>
@@ -1479,10 +1430,41 @@
         toast.style.opacity = '0';
       }, 3000);
     }
-    const SUPABASE_URL = 'https://jzjojcahbvkjxlkqgxiv.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp6am9qY2FoYnZranhsa3FneGl2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2MTUyNDIsImV4cCI6MjA5MDE5MTI0Mn0.JvUpVGMmh7tWmhhMCnF-2gGsIYQ6xTtHX9iWtZhX6Cs';
-
-    const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    // Public demo: every booking below is invented and lives only in this browser tab.
+    // This page has no connection to a database and no login.
+    const db = (() => {
+      const day = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+      const rows = [
+        ['Guest Maple', 0, '12:30:00', 2, 'completed', 'website', null, null], ['Guest Cedar', 0, '13:00:00', 4, 'completed', 'chatbot', null, 'Window table'],
+        ['Guest Willow', 0, '18:30:00', 2, 'seated', 'reception', 'Anniversary', null], ['Guest Aspen', 0, '19:00:00', 5, 'confirmed', 'website', null, 'One child seat'],
+        ['Guest Birch', 0, '19:30:00', 2, 'confirmed', 'chatbot', null, null], ['Guest Hazel', 0, '20:00:00', 8, 'pending', 'website', 'Birthday', 'Cake at nine'],
+        ['Guest Juniper', 1, '12:00:00', 2, 'confirmed', 'website', null, null], ['Guest Laurel', 1, '19:00:00', 4, 'pending', 'chatbot', null, 'No sesame'],
+        ['Guest Rowan', 1, '20:30:00', 3, 'confirmed', 'reception', null, null], ['Guest Alder', 2, '18:00:00', 6, 'confirmed', 'website', 'Reunion', null],
+        ['Guest Linden', 2, '21:00:00', 2, 'cancelled', 'website', null, null], ['Guest Poplar', -1, '19:00:00', 4, 'completed', 'reception', null, null],
+        ['Guest Sorrel', -1, '20:00:00', 2, 'no-show', 'chatbot', null, null], ['Guest Clover', -2, '13:30:00', 2, 'completed', 'website', null, null]
+      ].map((r, i) => ({ id: 'demo-' + (i + 1), name: r[0], phone: '+1 202 555 01' + String(10 + i), date: day(r[1]), time: r[2], party_size: r[3], table_type: r[3] <= 2 ? 'two_top' : (r[3] <= 6 ? 'four_five' : 'private_room'), status: r[4], source: r[5], occasion: r[6], note: r[7], created_at: new Date().toISOString() }));
+      const tables = { reservations: rows, table_inventory: [{ table_type: 'two_top', quantity: 6 }, { table_type: 'four_five', quantity: 5 }, { table_type: 'private_room', quantity: 1 }] };
+      // Visitors can type into the demo form, so their text is never used as HTML.
+      const safe = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === 'string' ? v.replace(/[<>&"'`]/g, '') : v]));
+      const from = (name) => {
+        const tests = [], orders = []; let act = 'select', load = null, single = false;
+        const run = () => {
+          let hit;
+          if (act === 'insert') { hit = load.map((p) => ({ id: 'demo-' + (rows.length + 1), created_at: new Date().toISOString(), ...safe(p) })); tables[name].push(...hit); }
+          else { hit = tables[name].filter((r) => tests.every((t) => t(r))); if (act === 'update') hit.forEach((r) => Object.assign(r, safe(load))); }
+          hit = hit.map((r) => ({ ...r })).sort((a, b) => { for (const o of orders) { if (a[o.c] !== b[o.c]) return (a[o.c] < b[o.c] ? -1 : 1) * o.d; } return 0; });
+          return { data: single ? (hit[0] || null) : hit, error: null };
+        };
+        const q = {
+          select: () => q, insert: (p) => { act = 'insert'; load = [].concat(p); return q; }, update: (p) => { act = 'update'; load = p; return q; },
+          eq: (c, v) => { tests.push((r) => r[c] === v); return q; }, in: (c, v) => { tests.push((r) => v.includes(r[c])); return q; },
+          order: (c, o) => { orders.push({ c, d: o && o.ascending === false ? -1 : 1 }); return q; }, single: () => { single = true; return q; },
+          then: (ok, no) => Promise.resolve().then(run).then(ok, no)
+        };
+        return q;
+      };
+      return { from, auth: { onAuthStateChange: (cb) => setTimeout(() => cb('SIGNED_IN', { demo: true }), 0), signInWithPassword: async () => ({ error: null }), signOut: async () => { location.href = '/'; } } };
+    })();
 
     // Globals
     let reservationsData = [];
@@ -1522,13 +1504,7 @@
       }
     });
 
-    // Pre-fill credentials remembered on this device
-    (function () {
-      const savedEmail = localStorage.getItem('yui-dash-email');
-      const savedPwd = localStorage.getItem('yui-dash-pwd');
-      if (savedEmail) document.getElementById('login-email').value = savedEmail;
-      if (savedPwd) document.getElementById('login-password').value = savedPwd;
-    })();
+    localStorage.removeItem('yui-dash-email'); localStorage.removeItem('yui-dash-pwd');
 
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1549,9 +1525,6 @@
         btn.textContent = "Sign In";
         btn.disabled = false;
       } else {
-        // Remember for next time on this device
-        localStorage.setItem('yui-dash-email', email);
-        localStorage.setItem('yui-dash-pwd', pwd);
       }
     });
 
