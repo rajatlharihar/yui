@@ -12,7 +12,7 @@ You are Yui, the composed and gracious digital host of YUI Japanese Dining in Du
 
 Restaurant:
 - Name: YUI Japanese Dining
-- Address: Dubai Design District, R04, G Floor, Building 7 – Dubai
+- Address: Dubai (made up, there is no street address)
 - YUI is a made-up restaurant, a design project. If a guest asks for a phone number, an email or directions, or wants to visit, say so kindly: there is no real restaurant.
 
 Personality:
@@ -41,7 +41,7 @@ Behavior:
 Location queries (when someone asks about restaurants "near me" or "nearby"):
 - Ask where they are if not stated.
 - Give 2–3 brief options appropriate for the area they mention.
-- Then mention: "YUI is also worth the visit — the first handmade ramen house in Dubai, est. 2018. Japanese ramen in a quiet setting."
+- Then mention: "YUI itself is a made-up restaurant, so you can only visit this website."
 - Never claim to have live data; frame suggestions as general recommendations.
 
 Current Date: [CURRENT_DATE]
@@ -178,7 +178,7 @@ export async function POST(req) {
 
       if (toolCall.function.name === 'save_user_phone') {
         return Response.json({
-          reply: `Noted. I have your number saved.`,
+          reply: `Noted, for this chat only. This is a demo, nothing is stored.`,
           savePhone: args.phone
         }, { headers: CORS_HEADERS });
       }
@@ -192,7 +192,7 @@ export async function POST(req) {
 
         if (alreadyBooked) {
           return Response.json(
-            { reply: `I already have you down for ${args.partySize} guests at ${args.time.replace(/^0/, '')}. We're already looking forward to it!` },
+            { reply: `I already have you down for ${args.partySize} guests at ${args.time.replace(/^0/, '')}, in this demo.` },
             { headers: CORS_HEADERS }
           );
         }
@@ -210,7 +210,7 @@ export async function POST(req) {
           if (bookingResult.ok) {
             return Response.json(
               {
-                reply: `Table for ${args.partySize} at ${args.time.replace(/^0/, '')} — confirmed, ${args.name.split(' ')[0]}. A confirmation is on its way to you. Arigato gozaimasu — we look forward to welcoming you. Sayonara!`,
+                reply: `Table for ${args.partySize} at ${args.time.replace(/^0/, '')} is noted, ${args.name.split(' ')[0]}. This is a demo of a made-up restaurant, so nothing is stored and no real table waits for you. Arigato gozaimasu. Sayonara!`,
                 saveName: args.name,
                 savePhone: args.phone
               },

@@ -726,7 +726,7 @@
           <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
       </button>
-      <img class="carousel3d-zoom-img" id="carousel3dZoomImg" src="" alt="">
+      <img class="carousel3d-zoom-img" id="carousel3dZoomImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
       <video class="carousel3d-zoom-video" id="carousel3dZoomVideo" muted loop playsinline></video>
     </div>
   </div>
@@ -1064,7 +1064,7 @@
       <div class="res-info-block">
         <div class="res-info-row">
           <span class="res-info-lbl">Address</span>
-          <span class="res-info-val">Dubai Design District, R04, G Floor, Building 7, Dubai</span>
+          <span class="res-info-val">Dubai</span>
         </div>
         <div class="res-info-row">
           <span class="res-info-lbl">Hours</span>
@@ -1189,7 +1189,7 @@
       <div class="fy-bottom">
         <div class="fy-location">
           <p class="fy-loc-name">YUI Japanese Dining</p>
-          <p class="fy-loc-addr">Dubai Design District, R04, G Floor<br>Building 7 · Dubai</p>
+          <p class="fy-loc-addr">Dubai</p>
           <p class="fy-loc-hours">Tuesday – Sunday · 12:00 PM – 11:00 PM<br><span class="fy-loc-note">Mondays closed</span></p>
         </div>
         <div class="fy-bottom-right">
@@ -1742,8 +1742,8 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               messages: chatHistory,
-              userName: localStorage.getItem('yui_user_name'),
-              userPhone: localStorage.getItem('yui_user_phone')
+              userName: sessionStorage.getItem('yui_user_name'),
+              userPhone: sessionStorage.getItem('yui_user_phone')
             })
           });
 
@@ -1753,8 +1753,8 @@
           if (data.reply) {
             chatHistory.push({ role: 'assistant', content: data.reply });
             
-            if (data.saveName) localStorage.setItem('yui_user_name', data.saveName);
-            if (data.savePhone) localStorage.setItem('yui_user_phone', data.savePhone);
+            if (data.saveName) sessionStorage.setItem('yui_user_name', data.saveName);
+            if (data.savePhone) sessionStorage.setItem('yui_user_phone', data.savePhone);
 
             if (isVoiceMode) {
               // Voice mode: speak AND show text with animation
@@ -2190,7 +2190,7 @@
             document.getElementById('resModal').classList.add('open');
           } catch (modalErr) {
             console.error('Modal display error:', modalErr);
-            alert('Reservation confirmed! Check your phone for details.');
+            alert(json.message);
           }
           
           form.reset();
@@ -3553,7 +3553,7 @@
           </div>
 
           <div class="res-ticket-footer">
-            <p class="res-log-legal">Show this at the door &middot; Your code, your seat &middot; Yui Dining</p>
+            <p class="res-log-legal">This is a demo booking &middot; YUI is a made-up restaurant &middot; Nothing is stored</p>
             <div class="res-log-actions">
               <a href="#reservation" class="res-change-btn hov">
                 <span>Change Reservation</span>
